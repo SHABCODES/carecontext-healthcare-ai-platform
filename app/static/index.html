@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CareContext Clinical Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">CareContext API</p>
+        <h1>Clinical Context Dashboard</h1>
+      </div>
+      <div class="session">
+        <span id="sessionLabel">Signed out</span>
+        <button id="logoutButton" class="ghost" type="button">Log out</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel login-panel">
+        <div class="panel-heading">
+          <h2>Access</h2>
+          <p>Use a demo account to receive a JWT bearer token.</p>
+        </div>
+        <form id="loginForm" class="form-grid">
+          <label>
+            Username
+            <input id="username" name="username" value="clinician@example.com" autocomplete="username" />
+          </label>
+          <label>
+            Password
+            <input
+              id="password"
+              name="password"
+              type="password"
+              value="clinician-demo"
+              autocomplete="current-password"
+            />
+          </label>
+          <button type="submit">Sign in</button>
+        </form>
+        <div class="quick-logins">
+          <button id="clinicianLogin" class="secondary" type="button">Clinician demo</button>
+          <button id="adminLogin" class="secondary" type="button">Admin demo</button>
+        </div>
+      </section>
+
+      <section class="panel workflow-panel">
+        <div class="panel-heading">
+          <h2>Patient Workflow</h2>
+          <p>Create a patient, capture consent, add an encounter, then generate a summary.</p>
+        </div>
+
+        <form id="patientForm" class="form-grid three">
+          <label>
+            Full name
+            <input id="fullName" value="Amina Virtanen" />
+          </label>
+          <label>
+            Date of birth
+            <input id="dateOfBirth" type="date" value="1984-03-21" />
+          </label>
+          <label>
+            NHS number
+            <input id="nhsNumber" value="9434765919" />
+          </label>
+          <button type="submit">Create patient</button>
+        </form>
+
+        <div class="split">
+          <form id="consentForm" class="mini-panel">
+            <h3>Consent</h3>
+            <label>
+              Patient ID
+              <input id="consentPatientId" type="number" min="1" />
+            </label>
+            <label>
+              Lawful basis
+              <input id="lawfulBasis" value="explicit_consent" />
+            </label>
+            <button type="submit">Grant LLM consent</button>
+          </form>
+
+          <form id="encounterForm" class="mini-panel">
+            <h3>Encounter</h3>
+            <label>
+              Patient ID
+              <input id="encounterPatientId" type="number" min="1" />
+            </label>
+            <label>
+              Clinician ID
+              <input id="clinicianId" value="dr-42" />
+            </label>
+            <label class="wide">
+              Encounter note
+              <textarea id="encounterNote" rows="5">Patient Amina Virtanen reports chest tightness after climbing stairs. Email amina@example.com. Phone +358 40 123 4567. Follow-up needed for medication review.</textarea>
+            </label>
+            <button type="submit">Save encounter</button>
+          </form>
+        </div>
+
+        <form id="summaryForm" class="summary-form">
+          <label>
+            Patient ID
+            <input id="summaryPatientId" type="number" min="1" />
+          </label>
+          <label>
+            Reason
+            <input id="summaryReason" value="pre_visit_review" />
+          </label>
+          <button type="submit">Generate clinical summary</button>
+        </form>
+      </section>
+
+      <section class="panel output-panel">
+        <div class="panel-heading">
+          <h2>Result</h2>
+          <p>Summary output and privacy metadata appear here.</p>
+        </div>
+        <div id="summaryCard" class="summary-card empty">
+          <span>No summary generated yet.</span>
+        </div>
+      </section>
+
+      <section class="panel audit-panel">
+        <div class="panel-heading">
+          <h2>Audit Trail</h2>
+          <p>Admin-only view of sensitive processing actions.</p>
+        </div>
+        <div class="audit-actions">
+          <input id="auditPatientId" type="number" min="1" placeholder="Patient ID" />
+          <button id="loadAudit" type="button">Load audit events</button>
+        </div>
+        <div id="auditList" class="audit-list">
+          <span class="muted">Sign in as admin to view audit logs.</span>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

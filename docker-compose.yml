@@ -1,0 +1,33 @@
+services:
+  api:
+    build: .
+    environment:
+      APP_NAME: CareContext API
+      DATABASE_URL: postgresql+psycopg://carecontext:carecontext@db:5432/carecontext
+      LLM_PROVIDER: mock
+      JWT_SECRET_KEY: local-dev-secret-change-before-production-32-bytes
+      AUTO_CREATE_TABLES: "true"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: carecontext
+      POSTGRES_USER: carecontext
+      POSTGRES_PASSWORD: carecontext
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U carecontext -d carecontext"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - carecontext-db:/var/lib/postgresql/data
+
+volumes:
+  carecontext-db:
